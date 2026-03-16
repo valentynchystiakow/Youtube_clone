@@ -1,0 +1,113 @@
+<!-- loads static files -->
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+	<!-- head section -->
+	<head>
+		<meta charset="UTF-8" />
+		<meta
+			http-equiv="X-UA-Compatible"
+			content="IE=edge" />
+		<meta
+			name="viewport"
+			content="width=device-width, initial-scale=1.0" />
+		<!-- title block -->
+		<title>{% block title %}Youtube Clone {% endblock %}</title>
+		<!-- css links -->
+		<link
+			rel="stylesheet"
+			href="{% static 'css/variables.css' %}" />
+		<link
+			rel="stylesheet"
+			href="{% static 'css/base.css' %}" />
+		<link
+			rel="stylesheet"
+			href="{% static 'css/navbar.css' %}" />
+		<link
+			rel="stylesheet"
+			href="{% static 'css/messages.css' %}" />
+		<link
+			rel="stylesheet"
+			href="{% static 'css/forms.css' %}" />
+		<link
+			rel="stylesheet"
+			href="{% static 'css/buttons.css' %}" />
+		<!-- extra css block -->
+		{% block extra_css %} {% endblock %}
+	</head>
+
+	<!-- body section -->
+	<body>
+		<!-- navigation bar -->
+		<nav class="navbar">
+			<a
+				href="/"
+				class="navbar-brand">
+				<span class="brand-icon">▶</span>
+				Youtube Clone
+			</a>
+			<ul class="navbar-nav">
+				<!-- if user is authenticated displays upload nav link -->
+				{% if user.is_authenticated %}
+				<li>
+					<a
+						href="{% url 'videos:upload' %}"
+						class="nav-link btn-upload"
+						>Upload</a
+					>
+				</li>
+				<!-- username nav link -->
+				<li>
+					<span class="nav-username"> {{ user.username }} </span>
+				</li>
+				<!-- logout form nav link -->
+				<li>
+					<form
+						method="post"
+						action="{% url 'accounts:logout' %}"
+						class="logout-form">
+						{% csrf_token %}
+						<!-- logout button -->
+						<button
+							type="submit"
+							class="nav-link btn-outline logout-btn">
+							Logout
+						</button>
+					</form>
+				</li>
+				<!-- if user is not authenticated displays signin/signup nav links -->
+				{% else %}
+				<li>
+					<a
+						href="{% url 'accounts:login' %}"
+						class="nav-link btn-outline"
+						>Sign in</a
+					>
+				</li>
+				<li>
+					<a
+						href="{% url 'accounts:register' %}"
+						class="nav-link btn-primary"
+						>Signup</a
+					>
+				</li>
+				{% endif %}
+			</ul>
+		</nav>
+		<!-- Main content section block -->
+		<main class="main-content">
+			<!-- if there are messages shows them -->
+			{% if messages %}
+			<ul class="messages">
+				<!-- for every message in messages displays it -->
+				{% for message in messages %}
+				<li class="message {{ message.tags }}">{{ message }}</li>
+				{% endfor %}
+			</ul>
+			{% endif %} {% block content %} {% endblock %}
+		</main>
+		<!-- extra js block -->
+		{% block extra_js %} {% endblock %}
+	</body>
+</html>
